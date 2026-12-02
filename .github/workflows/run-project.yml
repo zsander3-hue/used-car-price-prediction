@@ -1,0 +1,33 @@
+
+name: Run Machine Learning Project
+
+on:
+  workflow_dispatch:
+
+jobs:
+  train-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install required libraries
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run machine learning project
+        run: python main.py
+
+      - name: Upload project results
+        uses: actions/upload-artifact@v4
+        with:
+          name: machine-learning-results
+          path: results/
