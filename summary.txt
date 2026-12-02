@@ -1,0 +1,40 @@
+
+USED CAR PRICE PREDICTION
+
+Original samples: 99187
+Cleaned samples: 97712
+Removed samples: 1475
+Predictive features: 9
+
+Training samples: 68397
+Validation samples: 9772
+Testing samples: 19543
+
+Best validation model: Random Forest
+
+MODEL RESULTS
+
+            Model  Training_R2  Validation_MAE  Validation_RMSE  Validation_R2  Training_Time_Seconds  Test_MAE  Test_RMSE  Test_R2
+Linear Regression       0.8604       2254.9455        3630.2681         0.8603                 0.5598 2260.4372  3704.2579   0.8603
+    Random Forest       0.9706       1240.6051        2051.7746         0.9554                42.4813 1238.3777  2077.9826   0.9560
+Gradient Boosting       0.9382       1657.2770        2437.2809         0.9370                17.5700 1655.4429  2451.6943   0.9388
+
+FEATURE IMPORTANCE
+
+     Feature  Importance  Standard_Deviation
+  engineSize   3325.2868             62.4580
+        year   2705.1303             71.9249
+transmission   1123.3683             59.5692
+         mpg   1034.6063             35.5397
+       brand    980.2431             16.2163
+     mileage    854.3678             28.5536
+       model    750.3581              9.9469
+         tax     94.2536              4.6329
+    fuelType     88.3686              6.1289
+
+EXAMPLE VEHICLE
+
+ year  mileage  tax  mpg  engineSize brand model transmission fuelType
+ 2017    47000  150 45.0         2.0  Audi    A3    Automatic   Petrol
+
+Predicted listing price: GBP 19,976.32
